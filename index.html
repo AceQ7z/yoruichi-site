@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoruichi Shihōin — The Flash Goddess | BLEACH Fan Site</title>
+<meta name="description" content="A fan-made tribute to Yoruichi Shihōin, the Flash Goddess of BLEACH — former 2nd Division Captain, Onmitsukidō Commander-in-Chief, and head of the Shihōin Clan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0913;
+    --bg-2: #120e1d;
+    --surface: #191327;
+    --surface-2: #211a33;
+    --border: rgba(212, 175, 55, 0.14);
+    --border-soft: rgba(255, 255, 255, 0.07);
+    --gold: #d4af37;
+    --gold-bright: #f0cd6e;
+    --purple: #8b5cf6;
+    --purple-soft: #a78bfa;
+    --text: #ece8f4;
+    --text-muted: #a79fc0;
+    --text-faint: #6f6688;
+    --serif: 'Cinzel', serif;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--gold); color: #14101f; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4vw;
+    transition: background .35s ease, box-shadow .35s ease, padding .35s ease;
+  }
+  nav.scrolled {
+    background: rgba(12, 9, 19, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 var(--border-soft);
+    padding: .7rem 4vw;
+  }
+  .nav-logo {
+    font-family: var(--serif); font-weight: 700; font-size: 1.05rem;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--text);
+    text-decoration: none; display: flex; align-items: center; gap: .6rem;
+  }
+  .nav-logo .mark { color: var(--gold); font-size: 1.2rem; }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none; font-size: .82rem;
+    font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--gold-bright); }
+  @media (max-width: 860px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 7rem 6vw 4rem;
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 50% at 78% 42%, rgba(139, 92, 246, 0.16), transparent 65%),
+      radial-gradient(ellipse 45% 40% at 15% 85%, rgba(212, 175, 55, 0.07), transparent 60%),
+      var(--bg);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: .8rem;
+    font-size: .78rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.6rem;
+  }
+  .hero-kicker::before { content: ""; width: 42px; height: 1px; background: var(--gold); }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 900;
+    font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+    line-height: 1.04; letter-spacing: .01em;
+    background: linear-gradient(115deg, #fff 20%, var(--gold-bright) 55%, var(--purple-soft) 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: .6rem;
+  }
+  .hero .jp {
+    font-size: 1.25rem; letter-spacing: .5em; color: var(--text-faint);
+    margin-bottom: 1.8rem; font-weight: 400;
+  }
+  .hero p.lede {
+    max-width: 34rem; color: var(--text-muted); font-size: 1.06rem; margin-bottom: 2.4rem;
+  }
+  .hero p.lede strong { color: var(--text); font-weight: 600; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .85rem 1.9rem; border-radius: 999px;
+    font-size: .85rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+  }
+  .btn-gold {
+    background: linear-gradient(120deg, var(--gold), #b8932a);
+    color: #17110a;
+    box-shadow: 0 6px 24px rgba(212, 175, 55, .25);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(212, 175, 55, .4); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-bright); transform: translateY(-2px); }
+
+  .hero-img { position: relative; z-index: 2; display: flex; justify-content: center; }
+  .hero-img .frame {
+    position: relative; max-width: 460px; width: 100%;
+    animation: float 7s ease-in-out infinite;
+  }
+  .hero-img img {
+    width: 100%; display: block; border-radius: 18px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px var(--border-soft);
+    mask-image: linear-gradient(to bottom, black 82%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent);
+  }
+  .hero-img .halo {
+    position: absolute; inset: -12% -18%;
+    background: radial-gradient(ellipse at center, rgba(139,92,246,.22), transparent 62%);
+    z-index: -1; filter: blur(10px);
+  }
+  .hero-img .ring {
+    position: absolute; inset: -6%;
+    border: 1px solid var(--border); border-radius: 24px;
+    transform: rotate(2deg);
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: var(--text-faint); font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: .5rem; z-index: 2;
+  }
+  .scroll-hint::after {
+    content: ""; width: 1px; height: 34px;
+    background: linear-gradient(var(--gold), transparent);
+    animation: drip 1.8s ease-in-out infinite;
+  }
+  @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: top; } 100% { opacity: 0; transform: scaleY(1); } }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 6.5rem; }
+    .hero-kicker { justify-content: center; }
+    .hero p.lede { margin-inline: auto; }
+    .hero-cta { justify-content: center; }
+    .hero-img { order: -1; }
+    .hero-img .frame { max-width: 320px; }
+    .scroll-hint { display: none; }
+  }
+
+  /* ---------- Stats strip ---------- */
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    border-block: 1px solid var(--border-soft);
+    background: var(--bg-2);
+  }
+  .stat { padding: 1.8rem 1.4rem; text-align: center; border-left: 1px solid var(--border-soft); }
+  .stat:first-child { border-left: none; }
+  .stat .label { font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--text-faint); margin-bottom: .35rem; }
+  .stat .value { font-family: var(--serif); font-size: 1.15rem; color: var(--gold-bright); font-weight: 600; }
+  @media (max-width: 700px) { .stat:nth-child(3) { border-left: none; } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 6.5rem 6vw; position: relative; }
+  .section-head { max-width: 720px; margin-bottom: 3.5rem; }
+  .section-head.center { margin-inline: auto; text-align: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .7rem;
+    font-size: .74rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--purple-soft); margin-bottom: 1rem;
+  }
+  .eyebrow::before { content: ""; width: 30px; height: 1px; background: var(--purple); }
+  .section-head.center .eyebrow::after { content: ""; width: 30px; height: 1px; background: var(--purple); }
+  h2 {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-head p { color: var(--text-muted); font-size: 1.02rem; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 4rem; align-items: center; }
+  .about-img { position: relative; }
+  .about-img img {
+    width: 100%; border-radius: 16px; display: block;
+    box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px var(--border-soft);
+  }
+  .about-img .badge {
+    position: absolute; bottom: -1.2rem; right: -1rem;
+    background: linear-gradient(135deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: .9rem 1.3rem; font-family: var(--serif);
+    color: var(--gold-bright); font-weight: 600; letter-spacing: .06em;
+    box-shadow: 0 14px 34px rgba(0,0,0,.45);
+  }
+  .about-img .badge small { display: block; font-family: var(--sans); font-weight: 400; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-faint); }
+  .about-text p { color: var(--text-muted); margin-bottom: 1.2rem; font-size: 1.02rem; }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+  .about-text .jp-name { font-size: 1.05rem; color: var(--text-faint); letter-spacing: .3em; margin-bottom: 1.6rem; }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+  /* ---------- Forms ---------- */
+  .forms { background: var(--bg-2); border-block: 1px solid var(--border-soft); }
+  .forms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1000px; margin-inline: auto; }
+  .form-card {
+    background: var(--surface); border: 1px solid var(--border-soft); border-radius: 18px;
+    overflow: hidden; transition: transform .35s, border-color .35s, box-shadow .35s;
+  }
+  .form-card:hover { transform: translateY(-6px); border-color: var(--border); box-shadow: 0 22px 50px rgba(0,0,0,.45); }
+  .form-card .img-wrap { overflow: hidden; }
+  .form-card img { width: 100%; display: block; transition: transform .6s ease; }
+  .form-card:hover img { transform: scale(1.05); }
+  .form-card .body { padding: 1.6rem 1.8rem 1.9rem; }
+  .form-card h3 { font-family: var(--serif); font-size: 1.3rem; margin-bottom: .2rem; }
+  .form-card .sub { font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: .9rem; }
+  .form-card p { color: var(--text-muted); font-size: .95rem; }
+  @media (max-width: 760px) { .forms-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Abilities ---------- */
+  .abilities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; }
+  .ability {
+    background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px;
+    padding: 1.9rem; position: relative; overflow: hidden;
+    transition: transform .3s, border-color .3s;
+  }
+  .ability:hover { transform: translateY(-5px); border-color: rgba(139, 92, 246, .35); }
+  .ability .icon {
+    width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, rgba(212,175,55,.16), rgba(139,92,246,.16));
+    border: 1px solid var(--border); font-size: 1.3rem; margin-bottom: 1.2rem;
+  }
+  .ability h3 { font-family: var(--serif); font-size: 1.18rem; margin-bottom: .15rem; }
+  .ability .romaji { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-faint); margin-bottom: .8rem; }
+  .ability p { color: var(--text-muted); font-size: .93rem; }
+  .ability.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; align-items: center; }
+  .ability.featured .media { border-radius: 12px; overflow: hidden; background: #000; display: grid; place-items: center; }
+  .ability.featured .media img { width: 100%; display: block; }
+  @media (max-width: 900px) { .ability.featured { grid-column: span 1; grid-template-columns: 1fr; } }
+  .ability .gif-tag {
+    position: absolute; top: 1.1rem; right: 1.1rem;
+    font-size: .62rem; letter-spacing: .2em; color: var(--purple-soft);
+    border: 1px solid rgba(139,92,246,.4); border-radius: 999px; padding: .18rem .6rem;
+  }
+
+  /* ---------- Journey / timeline ---------- */
+  .journey { background: var(--bg-2); border-block: 1px solid var(--border-soft); }
+  .timeline { position: relative; max-width: 1060px; margin-inline: auto; }
+  .timeline::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(transparent, var(--border) 8%, var(--border) 92%, transparent);
+  }
+  .t-item {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    margin-bottom: 4.5rem; position: relative;
+  }
+  .t-item:last-child { margin-bottom: 0; }
+  .t-item::before {
+    content: ""; position: absolute; left: 50%; top: 2.2rem; transform: translateX(-50%);
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--gold); box-shadow: 0 0 0 5px rgba(212,175,55,.15), 0 0 18px rgba(212,175,55,.5);
+  }
+  .t-card {
+    background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px;
+    overflow: hidden; transition: transform .3s, border-color .3s;
+  }
+  .t-card:hover { transform: translateY(-4px); border-color: var(--border); }
+  .t-item:nth-child(odd) .t-card { grid-column: 1; }
+  .t-item:nth-child(even) .t-card { grid-column: 2; }
+  .t-card img { width: 100%; display: block; }
+  .t-card .body { padding: 1.5rem 1.7rem 1.7rem; }
+  .t-card .arc { font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin-bottom: .5rem; }
+  .t-card h3 { font-family: var(--serif); font-size: 1.25rem; margin-bottom: .6rem; }
+  .t-card p { color: var(--text-muted); font-size: .94rem; }
+  @media (max-width: 820px) {
+    .timeline::before { left: 10px; }
+    .t-item { grid-template-columns: 1fr; gap: 0; padding-left: 2.4rem; }
+    .t-item::before { left: 10px; }
+    .t-item:nth-child(odd) .t-card, .t-item:nth-child(even) .t-card { grid-column: 1; }
+  }
+
+  /* ---------- Relationships ---------- */
+  .rel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.6rem; }
+  .rel {
+    background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px;
+    padding: 1.8rem; transition: transform .3s, border-color .3s;
+  }
+  .rel:hover { transform: translateY(-5px); border-color: var(--border); }
+  .rel h3 { font-family: var(--serif); font-size: 1.12rem; margin-bottom: .1rem; }
+  .rel .role { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--purple-soft); margin-bottom: .85rem; }
+  .rel p { color: var(--text-muted); font-size: .92rem; }
+
+  /* ---------- Quote ---------- */
+  .quote-section {
+    text-align: center; padding: 7.5rem 6vw;
+    background:
+      radial-gradient(ellipse 55% 60% at 50% 50%, rgba(139,92,246,.12), transparent 70%),
+      var(--bg);
+  }
+  .quote-mark { font-family: var(--serif); font-size: 4.5rem; color: var(--gold); line-height: .6; margin-bottom: 1.6rem; }
+  blockquote {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(1.25rem, 2.6vw, 1.85rem); line-height: 1.55;
+    max-width: 850px; margin: 0 auto 1.6rem; color: var(--text);
+  }
+  .quote-attr { color: var(--text-faint); font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; }
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.1rem; max-width: 1200px; margin-inline: auto;
+  }
+  .g-item {
+    position: relative; border-radius: 14px; overflow: hidden; cursor: pointer;
+    border: 1px solid var(--border-soft); aspect-ratio: 4 / 3; background: var(--surface);
+  }
+  .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .g-item:hover img { transform: scale(1.07); }
+  .g-item .cap {
+    position: absolute; inset: auto 0 0 0; padding: 2rem 1rem .9rem;
+    background: linear-gradient(transparent, rgba(10, 7, 16, .92));
+    font-size: .8rem; font-weight: 500; letter-spacing: .04em; color: var(--text);
+    opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s;
+  }
+  .g-item:hover .cap { opacity: 1; transform: translateY(0); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200; display: none;
+    place-items: center; padding: 4vh 4vw;
+    background: rgba(8, 6, 14, .92); backdrop-filter: blur(8px);
+  }
+  .lightbox.open { display: grid; }
+  .lightbox img {
+    max-width: 100%; max-height: 84vh; border-radius: 12px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.7);
+  }
+  .lightbox .lb-cap { margin-top: 1rem; text-align: center; color: var(--text-muted); font-size: .9rem; letter-spacing: .06em; }
+  .lightbox .close {
+    position: absolute; top: 1.4rem; right: 1.8rem; background: none; border: none;
+    color: var(--text-muted); font-size: 2rem; cursor: pointer; line-height: 1; transition: color .2s;
+  }
+  .lightbox .close:hover { color: var(--gold-bright); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--border-soft); padding: 3rem 6vw;
+    display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: center;
+    background: var(--bg-2);
+  }
+  footer .brand { font-family: var(--serif); letter-spacing: .2em; text-transform: uppercase; font-size: .9rem; }
+  footer .brand span { color: var(--gold); }
+  footer p { color: var(--text-faint); font-size: .8rem; max-width: 560px; }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="#top"><span class="mark">⚡</span> Shihōin Yoruichi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#abilities">Abilities</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#relationships">Allies</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-text">
+    <span class="hero-kicker">BLEACH · Character Tribute</span>
+    <h1>Yoruichi<br>Shihōin</h1>
+    <div class="jp">四楓院 夜一</div>
+    <p class="lede">
+      The <strong>Flash Goddess</strong> — fastest captain of the Gotei 13, former commander of the
+      Onmitsukidō, and 22nd head of one of Soul Society's four great noble houses. She walked away
+      from all of it… and never stopped protecting people anyway.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#about">Meet the Goddess</a>
+      <a class="btn btn-ghost" href="#abilities">See Her Power</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="frame">
+      <div class="halo"></div>
+      <div class="ring"></div>
+      <img src="assets/hero-yoruichi.webp" alt="Yoruichi Shihōin in her signature black and orange outfit">
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="stat reveal"><div class="label">Race</div><div class="value">Soul</div></div>
+  <div class="stat reveal"><div class="label">Birthday</div><div class="value">January 1</div></div>
+  <div class="stat reveal"><div class="label">Height</div><div class="value">156 cm</div></div>
+  <div class="stat reveal"><div class="label">First Seen</div><div class="value">Ch. 51 · Ep. 15</div></div>
+  <div class="stat reveal"><div class="label">Base</div><div class="value">Urahara Shop</div></div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img reveal">
+      <img src="assets/captain-form.webp" alt="Yoruichi in her former captain's haori">
+      <div class="badge"><small>Former Rank</small>2nd Division Captain</div>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">Who Is She</span>
+      <h2>Noble by birth.<br>Legend by speed.</h2>
+      <div class="jp-name">四楓院夜一 · SHIHŌIN YORUICHI</div>
+      <p>
+        Yoruichi is a woman of contradictions: born into the <strong>Shihōin clan</strong>, one of the
+        four great noble families of Soul Society, yet she traded silk for stealth, becoming the
+        commander of the <strong>Onmitsukidō</strong> — Soul Society's covert enforcement force — and
+        captain of the elusive <strong>2nd Division</strong>.
+      </p>
+      <p>
+        Around a century ago she abandoned her titles to chase the truth behind a string of Hollow
+        experiments, an act that branded her a fugitive. Today she runs a small shop in
+        <strong>Karakura</strong> with her oldest friend and partner-in-crime,
+        <strong>Kisuke Urahara</strong> — trading in candy, cats, and quietly saving the world from the shadows.
+      </p>
+      <p>
+        Playful, razor-sharp, and endlessly calm under pressure, she is the mentor who trained
+        Ichigo and his friends, the ally who kicks gods in the face, and the reason the phrase
+        "Flash Goddess" means anything at all.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMS ============ -->
+<section class="forms" id="forms">
+  <div class="section-head center reveal">
+    <span class="eyebrow">Two Shapes, One Goddess</span>
+    <h2>Her Many Forms</h2>
+    <p>Whether in noble combat gear or curled up as a black cat, Yoruichi is never far from a plan — or a snack.</p>
+  </div>
+  <div class="forms-grid">
+    <div class="form-card reveal">
+      <div class="img-wrap"><img src="assets/hero-yoruichi.webp" alt="Yoruichi's normal form"></div>
+      <div class="body">
+        <h3>Normal Form</h3>
+        <div class="sub">The Flash Goddess</div>
+        <p>Slender, athletic, and impossible to track. Her black and orange attire is built for silence
+        and speed — every strap and sash chosen so she can move faster than the eye can follow.</p>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <div class="img-wrap"><img src="assets/cat-form.webp" alt="Yoruichi in her black cat form"></div>
+      <div class="body">
+        <h3>Cat Form</h3>
+        <div class="sub">黒猫 · Kuroko's Companion</div>
+        <p>Her shunka (secret transfer) state: a small black cat with golden eyes. She uses it to scout,
+        tease, and disappear — and to be carried around by Urahara without anyone noticing a thing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABILITIES ============ -->
+<section id="abilities">
+  <div class="section-head reveal">
+    <span class="eyebrow">Power</span>
+    <h2>Abilities &amp; Techniques</h2>
+    <p>A master of all four combat arts — with a signature style that turns lightning into a weapon.</p>
+  </div>
+  <div class="abilities-grid">
+    <div class="ability featured reveal">
+      <div>
+        <div class="icon">⚡</div>
+        <h3>Shunkō</h3>
+        <div class="romaji">閃庫 · Flash Warp Method</div>
+        <p>
+          A forbidden fusion of <strong style="color:var(--text);font-weight:600">Hakuda</strong> and
+          <strong style="color:var(--text);font-weight:600">Kidō</strong> — releasing a storm of reiatsu
+          from her back to amplify her strikes. Yoruichi's element is <strong style="color:var(--text);font-weight:600">lightning</strong>,
+          crowned by her devastating <em>Shunkō: Raijū Senkei — Shunryū Kokubyō Senki</em>, a lightning
+          dragon that annihilates everything in its path.
+        </p>
+      </div>
+      <div class="media"><img src="assets/shunko.webp" alt="Yoruichi's Shunkō lightning technique"></div>
+      <span class="gif-tag">ANIMATED</span>
+    </div>
+    <div class="ability reveal">
+      <div class="icon">💨</div>
+      <h3>Shunpo Master</h3>
+      <div class="romaji">瞬速 · Flash Step</div>
+      <p>
+        So fast that even the most accomplished Soru users can't see her. She earned the title
+        <strong style="color:var(--text);font-weight:600">"Flash Goddess"</strong> (瞬神) for a reason —
+        she outmaneuvers captains twice her speed with lazy elegance.
+      </p>
+      <div class="media" style="margin-top:1rem;border-radius:10px;overflow:hidden;background:#000"><img src="assets/shunpo.webp" alt="Yoruichi using Shunpo" style="width:100%;display:block"></div>
+      <span class="gif-tag">ANIMATED</span>
+    </div>
+    <div class="ability reveal">
+      <div class="icon">👊</div>
+      <h3>Hakuda Mastery</h3>
+      <div class="romaji">白打 · Hand-to-Hand</div>
+      <p>
+        The finest hand-to-hand fighter in the series. She dispatched opponents with bare-handed
+        strikes that bend reinforced concrete, and once kicked <strong style="color:var(--text);font-weight:600">Sōsuke Aizen</strong>
+        — a sitting captain — across a battlefield like a scolding parent.
+      </p>
+    </div>
+    <div class="ability reveal">
+      <div class="icon">🔮</div>
+      <h3>Kidō Expert</h3>
+      <div class="romaji">鬼道 · Way of Ghosts</div>
+      <p>
+        A Kidō master who fuses spells directly into her martial arts — the foundation of Shunkō itself.
+        She can bind, burn, and blast without once drawing a weapon.
+      </p>
+    </div>
+    <div class="ability reveal">
+      <div class="icon">🧠</div>
+      <h3>Tactical Genius</h3>
+      <div class="romaji">知略 · Mind over Matter</div>
+      <p>
+        A century of espionage made her a master tactician. She reads opponents mid-fight, engineers
+        victories three moves ahead, and turns fights she "loses" into lessons for her students.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="journey" id="journey">
+  <div class="section-head center reveal">
+    <span class="eyebrow">The Legend So Far</span>
+    <h2>Key Moments</h2>
+    <p>From a mysterious cat on a rooftop to one of the most important allies in the Soul Society.</p>
+  </div>
+  <div class="timeline">
+    <div class="t-item reveal">
+      <div class="t-card">
+        <img src="assets/arrives.webp" alt="Yoruichi arrives in Karakura">
+        <div class="body">
+          <div class="arc">Agent of the Shinigami · Ep. 15</div>
+          <h3>The Cat on the Roof</h3>
+          <p>She enters Ichigo's life as a stray black cat — sharp-tongued, unimpressed, and very much
+          not a cat. Her first lesson: "If you don't take the first step, you'll never move forward."</p>
+        </div>
+      </div>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-card">
+        <img src="assets/training.webp" alt="Yoruichi training Chad and Orihime">
+        <div class="body">
+          <div class="arc">Soul Society Arc</div>
+          <h3>Forging Heroes</h3>
+          <p>Disguised and determined, she trains Ichigo, Chad, and Orihime in body and blade so they can
+          cross into Soul Society and face captains. Her students survive — barely — because of her.</p>
+        </div>
+      </div>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-card">
+        <img src="assets/fight-sui.webp" alt="Yoruichi fights Suì-Fēng">
+        <div class="body">
+          <div class="arc">Soul Society Arc</div>
+          <h3>Reunion of Rivals</h3>
+          <p>She faces her former lieutenant Suì-Fēng in a brutal duel of speed. She wins — then lets her
+          guard down on purpose, because the only reason she fights is to make her successor stronger.</p>
+        </div>
+      </div>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-card">
+        <img src="assets/kick-aizen.webp" alt="Yoruichi kicks Aizen">
+        <div class="body">
+          <div class="arc">Fake Karakura Town</div>
+          <h3>The Kick That Shook a God</h3>
+          <p>When Aizen reveals his treachery, Yoruichi doesn't monologue — she kicks him. One of the most
+          iconic moments in BLEACH: the exiled captain humbles the man who thought himself beyond reach.</p>
+        </div>
+      </div>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-card">
+        <img src="assets/attack-askin.webp" alt="Yoruichi attacks Askin Nakk Le Vaar">
+        <div class="body">
+          <div class="arc">Thousand-Year Blood War</div>
+          <h3>Thunder Against Poison</h3>
+          <p>A century of silence ends as she returns to the living to fight Askin Nakk Le Vaar. Poisoned
+          and pushed to the brink, she still stands — because giving up was never in her vocabulary.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RELATIONSHIPS ============ -->
+<section id="relationships">
+  <div class="section-head reveal">
+    <span class="eyebrow">Her World</span>
+    <h2>Relationships</h2>
+    <p>The people who orbit the Flash Goddess — partners, rivals, students, and family.</p>
+  </div>
+  <div class="rel-grid">
+    <div class="rel reveal">
+      <h3>Kisuke Urahara</h3>
+      <div class="role">Partner · Oldest Friend</div>
+      <p>Her best friend for over a century, fellow fugitive, and fellow genius. Together they run the
+      Urahara Shop — and between them, they are easily the two most dangerous people in Karakura.</p>
+    </div>
+    <div class="rel reveal">
+      <h3>Suì-Fēng</h3>
+      <div class="role">Former Lieutenant · Successor</div>
+      <p>Yoruichi hand-picked her as the next 2nd Division captain and Onmitsukidō commander — then made
+      her earn it through a fight she wasn't meant to win. Their bond is forged in respect and blunt honesty.</p>
+    </div>
+    <div class="rel reveal">
+      <h3>Yūshirō Shihōin</h3>
+      <div class="role">Younger Brother</div>
+      <p>The current head of the Shihōin clan. Where Yoruichi chose freedom over nobility, Yūshirō chose
+      duty — and still worries about his runaway sister more than he'd ever admit.</p>
+    </div>
+    <div class="rel reveal">
+      <h3>Ichigo Kurosaki &amp; Crew</h3>
+      <div class="role">Students · Protégés</div>
+      <p>She trained them, saved them repeatedly, and treats them with the casual affection of an aunt who
+      happens to be the fastest fighter alive. Ichigo never forgets who gave him the chance to stand.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="quote-section">
+  <div class="reveal">
+    <div class="quote-mark">"</div>
+    <blockquote>
+      People discover their true, inner powers when they want to protect something. Their own lives,
+      status, honor, loved ones, a principle… a fierce desire to protect is the key.
+    </blockquote>
+    <div class="quote-attr">— Yoruichi Shihōin</div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="section-head center reveal">
+    <span class="eyebrow">Visual Archive</span>
+    <h2>Gallery</h2>
+    <p>Click any image to view it full size.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item reveal" data-src="assets/hero-yoruichi.webp" data-cap="Yoruichi Shihōin — Normal Form"><img src="assets/hero-yoruichi.webp" alt="Yoruichi normal form" loading="lazy"><div class="cap">Normal Form</div></div>
+    <div class="g-item reveal" data-src="assets/cat-form.webp" data-cap="Cat Form — her shunka state"><img src="assets/cat-form.webp" alt="Yoruichi cat form" loading="lazy"><div class="cap">Cat Form</div></div>
+    <div class="g-item reveal" data-src="assets/captain-form.webp" data-cap="Former 2nd Division Captain"><img src="assets/captain-form.webp" alt="Captain Yoruichi" loading="lazy"><div class="cap">Captain's Era</div></div>
+    <div class="g-item reveal" data-src="assets/arrives.webp" data-cap="Arrival in Karakura Town"><img src="assets/arrives.webp" alt="Yoruichi arrives" loading="lazy"><div class="cap">The Arrival</div></div>
+    <div class="g-item reveal" data-src="assets/training.webp" data-cap="Training Chad and Orihime"><img src="assets/training.webp" alt="Training session" loading="lazy"><div class="cap">Training Day</div></div>
+    <div class="g-item reveal" data-src="assets/fight-sui.webp" data-cap="Duel with Suì-Fēng"><img src="assets/fight-sui.webp" alt="Fight with Sui" loading="lazy"><div class="cap">vs. Suì-Fēng</div></div>
+    <div class="g-item reveal" data-src="assets/kick-aizen.webp" data-cap="The iconic Aizen kick"><img src="assets/kick-aizen.webp" alt="Kicks Aizen" loading="lazy"><div class="cap">The Aizen Kick</div></div>
+    <div class="g-item reveal" data-src="assets/attack-askin.webp" data-cap="TYBW — battle against Askin"><img src="assets/attack-askin.webp" alt="Attacks Askin" loading="lazy"><div class="cap">vs. Askin</div></div>
+    <div class="g-item reveal" data-src="assets/urahara-shop.webp" data-cap="Life at the Urahara Shop"><img src="assets/urahara-shop.webp" alt="Urahara shop" loading="lazy"><div class="cap">Urahara Shop</div></div>
+    <div class="g-item reveal" data-src="assets/game-art.webp" data-cap="Official game artwork"><img src="assets/game-art.webp" alt="Game art" loading="lazy"><div class="cap">Game Artwork</div></div>
+    <div class="g-item reveal" data-src="assets/shunpo.webp" data-cap="Shunpo — Flash Step"><img src="assets/shunpo.webp" alt="Shunpo animation" loading="lazy"><div class="cap">Shunpo ⚡</div></div>
+    <div class="g-item reveal" data-src="assets/shunko.webp" data-cap="Shunkō — Lightning Release"><img src="assets/shunko.webp" alt="Shunko animation" loading="lazy"><div class="cap">Shunkō ⚡</div></div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="close" aria-label="Close">×</button>
+  <div>
+    <img src="" alt="" id="lb-img">
+    <div class="lb-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <div class="brand">⚡ Shihōin <span>Yoruichi</span></div>
+  </div>
+  <p>
+    Fan-made tribute site. BLEACH and all characters belong to Tite Kubo / Shueisha, TV Tokyo, and
+    Pierrot. Character images sourced from the Bleach Wiki (Fandom) for fan purposes only.
+    This site is non-commercial and unaffiliated with any rights holders.
+  </p>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+  document.querySelectorAll('.g-item').forEach(item => {
+    item.addEventListener('click', () => {
+      lbImg.src = item.dataset.src;
+      lbImg.alt = item.dataset.cap;
+      lbCap.textContent = item.dataset.cap;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+  lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('close')) closeLb(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
